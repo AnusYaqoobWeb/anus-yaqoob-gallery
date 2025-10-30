@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Gallery - Interactive Image Gallery Made by AnusYaqoob</title>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Masonry CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="galaxy-bg"></div>
+    
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">
+                <i class="fas fa-camera-retro"></i>
+               Anus Gallery
+            </h1>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-filter="*">All</a>
+                <a href="#" class="nav-link" data-filter=".nature">Nature</a>
+                <a href="#" class="nav-link" data-filter=".food">Food</a>
+                <a href="#" class="nav-link" data-filter=".cars">Cars</a>
+                <a href="#" class="nav-link" data-filter=".tech">Tech</a>
+                <a href="#" class="nav-link" data-filter=".art">Art</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search images..." class="search-input">
+                    <button id="clearSearch" class="clear-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="results-counter">
+                    <span id="resultsCount">99+</span> images found
+                </div>
+            </section>
+
+            <!-- Filter Stats -->
+            <section class="filter-stats">
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <i class="fas fa-images"></i>
+                        <span>Total: <span id="totalCount">24</span></span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-eye"></i>
+                        <span>Viewing: <span id="viewingCount">24</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Grid -->
+            <section class="gallery-section">
+                <div class="gallery-grid" id="gallery">
+                    <!-- Images will be dynamically populated -->
+                </div>
+                
+                <div class="loading-spinner" id="loadingSpinner">
+                    <div class="neon-spinner"></div>
+                    <p>Loading gallery...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-overlay" id="lightboxOverlay"></div>
+        <div class="lightbox-container">
+            <!-- Navigation Arrows -->
+            <button class="lightbox-nav prev" id="prevBtn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-nav next" id="nextBtn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            
+            <!-- Close Button -->
+            <button class="lightbox-close" id="closeBtn">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Image Container -->
+            <div class="lightbox-content">
+                <img id="lightboxImg" src="" alt="">
+                <div class="lightbox-info">
+                    <h3 id="lightboxTitle"></h3>
+                    <p id="lightboxCategory"></p>
+                    <div class="lightbox-actions">
+                        <button class="action-btn download-btn" id="downloadBtn">
+                            <i class="fas fa-download"></i>
+                            Download
+                        </button>
+                        <button class="action-btn share-btn" id="shareBtn">
+                            <i class="fas fa-share"></i>
+                            Share
+                        </button>
+                        <button class="action-btn fullscreen-btn" id="fullscreenBtn">
+                            <i class="fas fa-expand"></i>
+                            Fullscreen
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Image Counter -->
+            <div class="lightbox-counter">
+                <span id="currentIndex">1</span> / <span id="totalImages">24</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Custom JavaScript -->
+    <script src="js/gallery.js"></script>
+</body>
+</html>
